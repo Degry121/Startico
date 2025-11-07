@@ -1,0 +1,120 @@
+.nav {
+    width: 100%;
+    height: 72px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 400;
+    .navdar {
+        width: 1280px;
+        height: 72px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        img {
+            height: 24px;
+        }
+
+        .right {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+
+            ul {
+                list-style: none;
+                display: flex;
+                gap: 30px;
+                margin: 0;
+                padding: 0;
+
+                li {
+                    a {
+                        text-decoration: none;
+                        font-size: 14px;
+                        font-weight: 400;
+                        color: #333;
+                        transition: color 0.2s;
+
+                        &:hover {
+                            color: #000;
+                        }
+                    }
+                }
+            }
+
+            .btn {
+                display: flex;
+                gap: 12px;
+
+                .btn-outline {
+                    padding: 6px 18px;
+                    font-size: 14px;
+                    border-radius: 20px;
+                    border: 1px solid #0f2b38;
+                    background: transparent;
+                    color: #0f2b38;
+                    cursor: pointer;
+                    transition: all 0.2s;
+
+                    &:hover {
+                        background: #0f2b38;
+                        color: #fff;
+                    }
+                }
+
+                .btn-filled {
+                    padding: 6px 18px;
+                    font-size: 14px;
+                    border-radius: 20px;
+                    border: none;
+                    background: #0f2b38;
+                    color: #fff;
+                    cursor: pointer;
+                    transition: opacity 0.2s;
+
+                    &:hover {
+                        opacity: 0.9;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 1300px) {
+    .nav .navdar {
+        width: 90%;
+    }
+}
+
+@media (max-width: 1024px) {
+    .nav .navdar {
+        width: 80%;
+        padding: 0 24px;
+    }
+
+    .nav .navdar .right {
+        gap: 24px;
+    }
+
+    .nav .navdar .right ul {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav .navdar {
+        padding: 0 16px;
+    }
+
+    .nav .navdar .right ul,
+    .nav .navdar .right .btn {
+        display: none;
+    }
+
+    .nav .navdar::after {
+        content: "☰";
+        font-size: 24px;
+        cursor: pointer;
+    }
+}

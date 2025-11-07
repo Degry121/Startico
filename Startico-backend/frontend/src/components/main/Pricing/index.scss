@@ -1,0 +1,191 @@
+.pricing {
+    padding: 60px 20px 120px;
+    text-align: center;
+    font-family: "Fraunces", serif;
+    font-optical-sizing: auto;
+
+    .badge {
+        display: inline-block;
+        padding: 6px 14px;
+        background: #e9f6d9;
+        color: #0f2b38;
+        border-radius: 20px;
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        font-size: 32px;
+        margin: 6px 0 8px;
+        color: #162e3c;
+    }
+
+    p {
+        font-size: 15px;
+        margin-bottom: 32px;
+        color: #6a7a80;
+    }
+
+    .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 405px);
+        gap: 28px;
+        justify-content: center;
+        max-width: 1280px;
+        margin: 0 auto;
+    }
+
+    .plan-wrap {
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+    }
+
+    .plan-card {
+        width: 405px;
+        min-height: 668px;
+        background: #0f2b38;
+        color: #fff;
+        border-radius: 24px;
+        padding: 36px 32px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 10px 30px rgba(8, 18, 23, 0.12);
+        transition: all 250ms ease;
+        cursor: pointer;
+        text-align: left;
+
+        .plan-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+
+            .plan-name {
+                font-size: 18px;
+                margin: 0;
+            }
+
+            .plan-icon {
+                width: 28px;
+                height: 28px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: transform 220ms ease;
+            }
+        }
+
+        .plan-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+
+            .price-row {
+                margin-bottom: 20px;
+
+                .price {
+                    display: flex;
+                    align-items: flex-start;
+                    gap: 6px;
+
+                    .price-month {
+                        font-size: 42px;
+                        font-weight: 700;
+                        line-height: 1;
+                    }
+
+                    .per {
+                        font-size: 18px;
+                        position: relative;
+                        top: 6px;
+                    }
+                }
+
+                .yearly {
+                    font-size: 14px;
+                    margin-top: 6px;
+                    opacity: 0.8;
+                }
+            }
+
+            .divider {
+                width: 100%;
+                height: 1px;
+                background-color: #223e4e;
+                margin: 20px 0;
+            }
+
+            .includes {
+                font-size: 16px;
+                margin-bottom: 14px;
+                font-weight: 500;
+            }
+
+            .features {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+
+                .feature-item {
+                    position: relative;
+                    padding-left: 28px;
+                    font-size: 15px;
+                    line-height: 1.4;
+
+                    &::before {
+                        content: "";
+                        position: absolute;
+                        left: 0;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        width: 18px;
+                        height: 18px;
+                        border-radius: 50%;
+                        background: #ddf0a7;
+                    }
+                }
+            }
+        }
+
+        .plan-footer {
+            margin-top: 24px;
+
+            .cta {
+                width: 100%;
+                padding: 16px 20px;
+                border-radius: 50px;
+                border: none;
+                background: #d7f292;
+                color: #0f2b38;
+                font-weight: 600;
+                font-size: 15px;
+                cursor: pointer;
+                transition: all 180ms ease;
+            }
+        }
+
+        &:hover,
+        &.active {
+            background: #d7f292;
+            color: #162e3c;
+            transform: translateY(-8px);
+
+            .plan-icon img {
+                transform: scale(1.05);
+            }
+
+            .features .feature-item::before {
+                background: #162e3c;
+            }
+
+            .cta {
+                background: #0f2b38;
+                color: #d7f292;
+            }
+        }
+    }
+}

@@ -1,0 +1,221 @@
+.features {
+    padding: 80px 0;
+    font-family: "Fraunces", serif;
+    font-optical-sizing: auto;
+
+    .features-wrapper {
+        width: 1280px;
+        margin: 0 auto;
+        margin-top: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 60px;
+    }
+
+    .features-image {
+        position: relative;
+        flex: 0 0 auto;
+
+        img {
+            display: block;
+            width: 600px;
+            height: auto;
+            border-radius: 16px;
+        }
+
+        .features-card {
+            position: absolute;
+            bottom: 20px;
+            left: 240px;
+            background: #DDF0A7;
+            padding: 18px 18px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            width: 380px;
+            height: 80px;
+
+            .features-card-info {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .features-card-value {
+                font-size: 32px;
+                font-weight: 700;
+                color: #162E3C;
+            }
+
+            .features-card-text {
+                font-size: 20px;
+                color: #162E3C;
+            }
+
+            .features-card-icon {
+                width: 72px;
+                height: 72px;
+                flex-shrink: 0;
+            }
+        }
+    }
+
+    .features-content {
+        flex: 0 1 520px;
+
+        .features-tag {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 72px;
+            height: 32px;
+            background: #ddf0a7;
+            border-radius: 20px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #162e3c;
+            margin-bottom: 16px;
+        }
+
+        .features-title {
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #162e3c;
+        }
+
+        .features-desc {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #49616e;
+            margin-bottom: 24px;
+        }
+
+        .features-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+
+            .btn {
+                width: 139px;
+                height: 52px;
+                border-radius: 50px;
+                font-size: 15px;
+                cursor: pointer;
+                transition: 0.2s;
+                border: none;
+
+                &.btn-primary {
+                    background: none;
+                    color: #162e3c;
+                    border: 2px solid #162e3c;
+
+                    &:hover {
+                        border: 2px solid #162e3c86;
+                    }
+                }
+
+                &.btn-link {
+                    background: transparent;
+                    color: #0a0a0a;
+
+                    &:hover {
+                        text-decoration: underline;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 1200px) {
+    .features-wrapper {
+        width: 100%;
+        padding: 0 20px;
+        gap: 40px;
+    }
+
+    .features-image img {
+        width: 500px;
+    }
+
+    .features-image .features-card {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+@media (max-width: 992px) {
+    .features-wrapper {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .features-content {
+        flex: none;
+        max-width: 100%;
+    }
+
+    .features-image img {
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .features-image .features-card {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .features-actions {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .features {
+        padding: 40px 0;
+    }
+
+    .features-title {
+        font-size: 28px;
+    }
+
+    .features-desc {
+        font-size: 16px;
+    }
+
+    .features-image img {
+        max-width: 100%;
+        border-radius: 12px;
+    }
+
+    .features-image .features-card {
+        width: 90%;
+        height: auto;
+        padding: 14px;
+        gap: 8px;
+
+        .features-card-value {
+            font-size: 24px;
+        }
+
+        .features-card-text {
+            font-size: 16px;
+        }
+
+        .features-card-icon {
+            width: 56px;
+            height: 56px;
+        }
+    }
+
+    .features-actions .btn {
+        width: 120px;
+        height: 44px;
+        font-size: 14px;
+    }
+}

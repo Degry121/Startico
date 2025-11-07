@@ -1,0 +1,51 @@
+
+CREATE TABLE price (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    price_monthly DECIMAL(10,2) NOT NULL,
+    price_yearly DECIMAL(10,2) NOT NULL,
+    features TEXT[] NOT NULL,
+    icon VARCHAR(255)
+);
+
+INSERT INTO price (name, price_monthly, price_yearly, features, icon) VALUES
+('Start', 19.00, 199.00, ARRAY[
+    'Base features included',
+    'Email support',
+    'Simple analytics'
+], 'icon-start.svg'),
+('Growth', 29.00, 299.00, ARRAY[
+    'Advanced analytics',
+    'Priority support',
+    'Up to 15 team members'
+], 'icon-growth.svg'),
+('Pro', 49.00, 499.00, ARRAY[
+    'Full feature access',
+    '24/7 support',
+    'Dedicated onboarding'
+], 'icon-pro.svg');
+
+CREATE TABLE subscribers (
+    id SERIAL PRIMARY KEY,
+    email VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE reviews (
+    id SERIAL PRIMARY KEY,
+    text TEXT NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    role VARCHAR(150) NOT NULL,
+    img VARCHAR(50) NOT NULL
+);
+
+INSERT INTO reviews (text, name, role, img) VALUES
+('Curabitur tempor vel elit at maximus. Pellentesque eleifend mauris id urna dapibus, a auctor dui gravida.', 'Jessica Morris', 'Product Manager, Visium', 'user7.png'),
+('Ut facilisis felis in velit consequat, a euismod enim molestie. Nunc ac risus eu sem posuere dictum.', 'James Carter', 'Backend Developer, Xenon', 'user3.png'),
+('Morbi et scelerisque erat. Phasellus nec ligula augue. Mauris sit amet magna sed ipsum laoreet pretium.', 'Amanda Fields', 'Marketing Lead, Synapse', 'user9.png'),
+('Vivamus condimentum turpis. Nullam dictum accumsan nulla, sed egestas ex mattis nec.', 'Samira Liu', 'QA Engineer, Inlights', 'user1.png'),
+('Quisque rutrum ex ac nisi varius accumsan. Pellentesque habitant morbi tristique senectus et netus.', 'Michael Nolan', 'CEO, ProStart', 'user5.png'),
+('Aliquam volutpat quam quis eleifend gravida. Proin tincidunt purus sit amet porta dictum.', 'Linda Jacobs', 'UI Designer, Artico', 'user6.png'),
+('Nam euismod urna ut finibus facilisis. Etiam vestibulum sem at enim convallis posuere.', 'Victor Kim', 'DevOps Engineer, Omnico', 'user2.png'),
+('Suspendisse eu neque id massa sollicitudin blandit. Etiam euismod ligula sed turpis hendrerit ornare.', 'Olga Larsson', 'Frontend Developer, Quartex', 'user8.png'),
+('Sed hendrerit velit a aliquam feugiat. Pellentesque habitant morbi tristique senectus et netus.', 'Steven Blake', 'CTO, Classify', 'user4.png');
